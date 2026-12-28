@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ふじた電気探求所｜箕面で不定期開催のミニラジコン体験</title>
@@ -71,6 +72,32 @@ nav svg{width:25px;height:25px}
 .place dd{color:#eceef0}
 .place dd a{color:#fff;font-weight:700}
 @media(min-width:860px){.place .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}}
+
+/* 開催日と予約 */
+.book{background:#fff}
+.book fieldset{border:0;margin:26px 0 0;padding:0}
+.book legend,.book .q{font-weight:900;font-size:18px;padding:0;margin-bottom:10px;display:block}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.picks label{position:relative;display:block}
+.picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.picks span{display:grid;place-content:center;text-align:center;min-height:58px;padding:8px 10px;border:2px solid var(--navy);border-radius:10px;font-weight:700;line-height:1.35}
+.picks small{font-size:14px;font-weight:400}
+.picks input:checked+span{background:var(--navy);color:#fff}
+.picks input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.picks input:disabled{cursor:default}
+.picks input:disabled+span{border-color:#d3d6db;color:#6a6f78;background:var(--soft)}
+.ask{display:grid;gap:22px;margin-top:26px;max-width:640px}
+.ask input,.ask select{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:inherit;background:#fff;border:2px solid var(--navy);border-radius:10px}
+.ask .picks input{min-height:0;padding:0;border:0}
+.ask .picks{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.trap{position:absolute;left:-9999px}
+.book button{border:0;cursor:pointer;font-family:inherit;background:var(--orange);color:var(--navy);width:100%;max-width:640px}
+.book button:disabled{opacity:.6;cursor:default}
+.note{font-size:15px;max-width:42em}
+.err{color:#a3150b;font-weight:700;max-width:640px}
+.err:empty{display:none}
+.done{border:3px solid var(--navy);border-radius:14px;padding:22px;max-width:640px;margin-top:22px}
+.done b{font-size:26px}
 
 /* あそびかた */
 .view{display:grid;gap:26px;align-items:center}
@@ -170,6 +197,30 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 </dl>
 </div></section>
 
+<section class="band book" id="book"><div class="in">
+<h2>開催日と予約（見本）</h2>
+<p class="note">日にちと空きは仮のものです。ここから送っても予約は入りません。</p>
+<p class="lead" id="bk-lead">空いている日を読み込んでいます。</p>
+<form id="bk" hidden novalidate>
+<fieldset><legend>日にち</legend><div class="picks" id="bk-days"></div></fieldset>
+<fieldset id="bk-t" hidden><legend>時間</legend><div class="picks" id="bk-times"></div></fieldset>
+<div id="bk-ask" hidden>
+<div class="ask">
+<label><span class="q">お名前</span><input name="name" autocomplete="name" maxlength="40"></label>
+<label><span class="q">電話番号</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+<label><span class="q">お子さんの人数</span><select name="kids" id="bk-kids"></select></label>
+<label><span class="q">いちばん小さいお子さんの学年</span><select name="grade"><option value="">選んでください</option><option>年少以下</option><option>年中</option><option>年長</option><option>小学生</option><option>中学生以上</option></select></label>
+<div role="radiogroup" aria-labelledby="bk-p"><span class="q" id="bk-p">おうちの方</span><div class="picks"><label><input type="radio" name="parent" value="一緒に参加"><span>一緒に参加</span></label><label><input type="radio" name="parent" value="お買い物に行く"><span>お買い物に行く<small>年長さんから</small></span></label></div></div>
+<label class="trap" aria-hidden="true">この欄は空のままに<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="err" id="bk-err" role="alert"></p>
+<button class="btn" type="submit" id="bk-go">この内容で予約する</button>
+<p class="note">いただいたお名前と電話番号は、予約の確認と当日の連絡に使います。</p>
+</div></div>
+</form>
+<div class="done" id="bk-done" tabindex="-1" hidden></div>
+</div></section>
+
+
 <section class="band" id="play"><div class="in">
 <div class="view">
 <div>
@@ -265,6 +316,99 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 const bar=document.querySelector('.bar'),first=document.querySelector('.hero .line');
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{bar.hidden=e[0].isIntersecting}).observe(first);
 }
+</script>
+<script>
+// 見本用。どこにも送らず、この画面の中だけで動く
+(() => {
+  const next = (dow, weeks) => { const d = new Date(); d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7 || 7) + weeks * 7); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const slots = [[next(6, 1), [2, 0, 3, 1]], [next(3, 2), [3, 3, 3, 3]], [next(5, 3), [3, 2, 3, 3]]].sort()
+    .flatMap(([d, left]) => ['13:00', '13:30', '14:00', '14:30'].map((t, i) => ({ id: d + 'T' + t, left: left[i] })));
+  window.bookingDemo = async (body) => {
+    await new Promise((r) => setTimeout(r, 400));
+    if (!body) return { ok: true, minutes: 30, maxKids: 4, slots: slots.map((s) => ({ ...s })) };
+    const s = slots.find((x) => x.id === body.slot);
+    if (!s || s.left < 1) return { ok: false, message: 'この時間は、たった今いっぱいになりました。ほかの時間をお選びください。' };
+    s.left--; return { ok: true, number: 'R0000-0000' };
+  };
+})();
+</script>
+
+<script>
+// 開催日と予約。空き状況を読み、選んだ時間で申し込む
+(() => {
+  const BOOK_URL = '__URL__'; // Apps Script のウェブアプリのURL
+  const $ = (id) => document.getElementById(id);
+  const form = $('bk'), lead = $('bk-lead'), err = $('bk-err'), go = $('bk-go');
+  const LINE = 'https://lin.ee/53nKj8z';
+  let slots = [], minutes = 30;
+
+  /** 空き状況を読む（bodyなし）か、予約を送る（bodyあり）。例: await call({slot:'2027-01-09T13:00', ...}) */
+  const call = window.bookingDemo || (async (body) => {
+    const res = await fetch(BOOK_URL, body ? { method: 'POST', body: JSON.stringify(body) } : {});
+    return res.json();
+  });
+  const day = (id) => { const [y, m, d] = id.slice(0, 10).split('-').map(Number); return `${m}月${d}日（${'日月火水木金土'[new Date(y, m - 1, d).getDay()]}）`; };
+  /** 選べるボタンを1つ作る */
+  const pick = (name, value, main, sub, off, checked) => {
+    const label = document.createElement('label'), input = document.createElement('input'), box = document.createElement('span'), small = document.createElement('small');
+    Object.assign(input, { type: 'radio', name, value, disabled: off, checked });
+    small.textContent = sub; box.append(main, small); label.append(input, box);
+    return label;
+  };
+  const showLine = (text) => { form.hidden = true; lead.textContent = text + ' '; const a = document.createElement('a'); a.href = LINE; a.textContent = 'LINEで受け取る'; lead.append(a); };
+
+  function showTimes(date, chosen) {
+    $('bk-times').replaceChildren(...slots.filter((s) => s.id.startsWith(date)).map((s) =>
+      pick('slot', s.id, s.id.slice(11), s.left > 0 ? `あと${s.left}組` : '満席', s.left < 1, s.id === chosen && s.left > 0)));
+    $('bk-t').hidden = false;
+    $('bk-ask').hidden = !document.querySelector('#bk-times input:checked');
+  }
+  async function load(date, chosen) {
+    let data;
+    try { data = await call(); } catch (e) { data = {}; }
+    if (!data.ok) return showLine('いま空き状況を読み込めません。開催日はLINEでもお知らせします。');
+    slots = data.slots; minutes = data.minutes;
+    if (!slots.length) return showLine('次の開催日は準備中です。決まりしだいお知らせします。');
+    if (!$('bk-kids').options.length) for (let i = 1; i <= data.maxKids; i++) $('bk-kids').add(new Option(i + '人', i));
+    const dates = [...new Set(slots.map((s) => s.id.slice(0, 10)))];
+    lead.textContent = `1回${minutes}分です。日にちと時間を選んでください。`;
+    $('bk-days').replaceChildren(...dates.map((d) => {
+      const free = slots.some((s) => s.id.startsWith(d) && s.left > 0);
+      return pick('day', d, day(d), free ? '空きあり' : '満席', !free, d === date && free);
+    }));
+    if (date) showTimes(date, chosen);
+    form.hidden = false;
+  }
+
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'day') { showTimes(e.target.value); }
+    if (e.target.name === 'slot') $('bk-ask').hidden = false;
+    err.textContent = '';
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(form));
+    const digits = (v.phone || '').normalize('NFKC').replace(/[^0-9]/g, '');
+    const stop = (text, field) => { err.textContent = text; if (field) form.elements[field].focus(); };
+    if (!v.slot) return stop('時間を選んでください。');
+    if (!v.name.trim()) return stop('お名前を入れてください。', 'name');
+    if (!/^0\d{9,10}$/.test(digits)) return stop('電話番号を確かめてください。', 'phone');
+    if (!v.grade) return stop('お子さんの学年を選んでください。', 'grade');
+    if (!v.parent) return stop('おうちの方の過ごし方を選んでください。');
+    if (v.parent === 'お買い物に行く' && ['年少以下', '年中'].includes(v.grade)) return stop('お買い物に行けるのは、年長さんからです。「一緒に参加」を選んでください。');
+    go.disabled = true; go.textContent = '送っています'; err.textContent = '';
+    let r;
+    try { r = await call({ ...v, phone: digits }); } catch (x) { r = { ok: false, message: '送れたか確かめられませんでした。二重の予約を防ぐため、LINEでお問い合わせください。' }; }
+    go.disabled = false; go.textContent = 'この内容で予約する';
+    if (!r.ok) { err.textContent = r.message; if (/いっぱい|終わりました/.test(r.message)) load(v.slot.slice(0, 10)); return; }
+    const box = $('bk-done'), p = (text) => { const n = document.createElement('p'); n.textContent = text; return n; };
+    const b = document.createElement('b'); b.textContent = '予約できました';
+    const last = p('この画面を保存しておいてください。変更やキャンセルは、予約番号をそえてLINEでお知らせください。');
+    box.replaceChildren(b, p(`${day(v.slot)} ${v.slot.slice(11)}から${minutes}分`), p(`${v.name.trim()}さま、お子さん${v.kids}人`), p(`予約番号 ${r.number}`), last);
+    form.hidden = true; lead.hidden = true; box.hidden = false; box.focus(); box.scrollIntoView({ block: 'center' });
+  });
+  load();
+})();
 </script>
 </body>
 </html>
