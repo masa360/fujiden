@@ -121,7 +121,7 @@ nav svg{width:25px;height:25px}
 /* あそびかた */
 .view{display:grid;gap:26px;align-items:center}
 .view figure{background:var(--navy);border-radius:22px;padding:10px}
-.view img{border-radius:14px;width:100%}
+.view img{border-radius:14px;width:100%;height:auto}
 figcaption{color:#fff;font-size:14px;padding:8px 8px 2px;line-height:1.6}
 @media(min-width:760px){.view{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px}}
 /* 駐車場の白線で3つのミッションを区切る */
@@ -158,6 +158,8 @@ figcaption{color:#fff;font-size:14px;padding:8px 8px 2px;line-height:1.6}
 .cook li:nth-child(3){background:var(--orange);padding-block:26px;font-weight:700}
 .cook li:nth-child(3) b{font-size:24px;font-weight:900}
 @media(min-width:760px){.cook li{grid-template-columns:17em 1fr;align-items:center;gap:20px;padding-inline:28px}}
+.cook .open{display:block;margin-top:12px;padding-top:12px;border-top:2px solid var(--navy)}
+.make{margin-top:30px;font-weight:900;font-size:clamp(30px,8.2vw,54px);line-height:1.3;letter-spacing:.02em;font-feature-settings:"palt"}
 details{margin-top:26px;border-top:2px solid var(--navy);border-bottom:2px solid var(--navy)}
 summary{cursor:pointer;font-weight:900;font-size:18px;padding:14px 4px 14px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -267,7 +269,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <p class="lead">車の屋根にカメラがのっています。その映像を見ながらハンドルを切ると、机の脚はビルに、ソファの下はトンネルに見えてきます。</p>
 <p class="lead">上から見れば簡単な道も、運転席からは先が見えません。「どうしたら通れる？」と考えるところから、遊びが始まります。</p>
 </div>
-<figure><img src="assets/driver-view.jpg" width="1000" height="750" loading="lazy" alt="床すれすれのカメラから見た、ソファの下の景色"><figcaption>カメラから見た、ソファの下</figcaption></figure>
+<figure><img src="assets/driver-view-wide.jpg" width="1000" height="550" loading="lazy" alt="床すれすれのカメラから見た、ソファの下の景色"><figcaption>カメラから見た、ソファの下</figcaption></figure>
 </div>
 <ul class="bays">
 <li data-run="park"><div class="stage"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 17h240" stroke="#5a6069" stroke-width="6"/><path d="M48 14v84M120 14v84M192 14v84" stroke="#fff" stroke-width="6"/><use href="#mini" x="69" y="27" width="30" height="54" transform="rotate(180 84 54)"/><g class="car" transform="translate(156 57) rotate(180)"><g class="body"><g class="fx beam"><path d="M-12-25-24-62H0L-6-25zM6-25 0-62h24L12-25z" fill="url(#beam)"/></g><use href="#car" x="-15" y="-27" width="30" height="54"/><g class="fx rear"><circle cx="-8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><circle cx="8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><rect x="-10.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/><rect x="5.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/></g></g></g></svg></div>
@@ -305,12 +307,13 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 
 <section class="band cook"><div class="in">
 <h2>「消費」から「自炊」へ</h2>
-<p class="lead">料理にたとえると、目指しているのは材料から作る遊びです。足りないミラーや部品は、3Dプリンターで作って試します。</p>
+<p class="lead">料理にたとえると、<span class="nb">目指しているのは</span><span class="nb">材料から作る遊びです。</span><span class="nb">足りないミラーや部品は、</span><span class="nb">3Dプリンターで</span><span class="nb">作って試します。</span></p>
 <ol>
 <li><b>市販のラジコンや動画</b><span>お惣菜。買ってすぐ楽しめる</span></li>
-<li><b>ロボット・プログラミング教室</b><span>ミールキット。手順にそって、早く完成できる</span></li>
-<li><b>ふじた電気探求所</b><span>自炊。時間はかかるし、見栄えが悪い日もある。失敗も遠回りも、まるごと体験になる</span></li>
+<li><b>ロボット・プログラミング教室</b><span>ミールキット。手順にそって、<span class="nb">早く完成できる</span></span></li>
+<li><b>ふじた電気探求所</b><span>自炊。時間はかかるし、<span class="nb">見栄えが悪い日もある。</span><span class="nb">失敗も遠回りも、</span><span class="nb">まるごと体験になる</span><span class="open"><span class="nb">もし壊れたら、</span><span class="nb">直せなくても、</span><span class="nb">分解して理解してみる</span></span></span></li>
 </ol>
+<p class="make">遊びを作る側になろう</p>
 <details><summary>「壊れた」は、中身を知るチャンス</summary>
 <p>ラジコンが動かなくなったら、「なぜ止まった？」「どこが折れた？」と考えて、部品を作って試します。直らないこともあります。それでもくり返すうちに、複雑に見えたものがシンプルに見えてきます。</p>
 <p>同じ目で見ると、家のドライヤーは「熱と風を操る仕組み」に変わります。</p>
@@ -338,7 +341,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 
 <section class="band end"><div class="in">
 <h2><span class="nb">次の開催日を、</span><span class="nb">LINEで受け取る</span></h2>
-<p class="lead">体験の質問や、イベントの相談もLINEでどうぞ。</p>
+<p class="lead">体験の質問や、<span class="nb">イベントの相談も</span><span class="nb">LINEでどうぞ。</span></p>
 <div class="acts"><a class="btn plain" href="https://lin.ee/53nKj8z"><svg aria-hidden="true" style="color:#06a648"><use href="#i-line"/></svg>LINEで友だちになる</a></div>
 </div></section>
 </main>
