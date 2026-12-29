@@ -94,6 +94,7 @@ nav svg{width:25px;height:25px}
 .place dl>div:last-child{padding-bottom:0}
 .place dt{font-weight:900;font-size:18px}
 .place dd{color:#eceef0}
+.place .fee{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:22px;line-height:1.6}
 .place dd a{color:#fff;font-weight:700}
 @media(min-width:860px){.place .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.sign b{font-size:clamp(40px,5.2vw,58px)}}
 
@@ -224,7 +225,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <section class="hero">
 <div class="txt">
 <h1><span class="nb">動くミニカーの</span><span class="nb">世界へ、</span><br><span class="nb">ダイブしよう！</span></h1>
-<p>カメラ付きの小さなラジコンを、運転席からの映像で走らせる体験です。箕面のUZUUMU（ウズウム）で、不定期に開きます。</p>
+<p>カメラ付きの小さなラジコンを、運転席からの映像で走らせる体験です。箕面のUZUUMU（ウズウム）で、不定期に開きます。<span class="nb">90分 500円、</span><span class="nb">年長以上が対象です。</span></p>
 <div class="acts">
 <a class="btn line" href="https://lin.ee/53nKj8z"><svg aria-hidden="true"><use href="#i-line"/></svg>次の開催日をLINEで受け取る</a>
 <a class="btn plain" href="#book">開催日と予約を見る</a>
@@ -244,7 +245,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 </div></div>
 <dl>
 <div><dt>いつ</dt><dd>月に1回は土曜か日曜に、平日にも月2回ほど開きます。日にちは<a href="#book">開催日と予約</a>に出します。LINEでもお知らせします。</dd></div>
-<div><dt>料金と対象年齢</dt><dd>準備中です。開催日と一緒にLINEでお知らせします。</dd></div>
+<div><dt>料金と対象年齢</dt><dd class="fee"><b>90分 500円</b><b>年長以上</b></dd></div>
 <div><dt>どこ</dt><dd>大阪府箕面市牧落3丁目3-8 UZUUMU<br><a href="https://www.google.com/maps/search/?api=1&amp;query=UZUUMU%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E7%89%A7%E8%90%BD3%E4%B8%81%E7%9B%AE3-8">地図をひらく</a></dd></div>
 <div><dt>行き方</dt><dd>阪急バス「中小学校前」から歩いて3分、阪急箕面線「牧落駅」から歩いて13分です。</dd></div>
 <div><dt>駐車場</dt><dd>建物の下に、無料の駐車場があります（12台ほど）。ほかのご利用の方がいて、とめられないこともあります。そのときは、近くのコインパーキングをご利用ください。</dd></div>
@@ -276,10 +277,8 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <div>
 <h2>おうちの方へ</h2>
 <ul>
-<li>年長さんからは、遊んでいる間、おうちの方はお買い物に行っていただけます。もちろん、一緒の参加も歓迎です</li>
-<li>お買い物の間の連絡先を、受付でうかがいます</li>
+<li>遊んでいる間、おうちの方はお買い物に行っていただけます。連絡先は受付でうかがいます。もちろん、一緒の参加も歓迎です</li>
 <li>走り回らず、室内で遊べます。暑い日や寒い日にも向いています</li>
-<li>車は軽くて、ゆっくり走ります</li>
 <li>「なんで通れない？」と、子どもが自分から考えはじめる遊びです</li>
 </ul>
 </div>
@@ -308,8 +307,8 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <label><span class="q">お名前</span><input name="name" autocomplete="name" maxlength="40"></label>
 <label><span class="q">電話番号</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
 <label><span class="q">お子さんの人数</span><select name="kids" id="bk-kids"></select></label>
-<label><span class="q">いちばん小さいお子さんの学年</span><select name="grade"><option value="">選んでください</option><option>年少以下</option><option>年中</option><option>年長</option><option>小学生</option><option>中学生以上</option></select></label>
-<div role="radiogroup" aria-labelledby="bk-p"><span class="q" id="bk-p">おうちの方</span><div class="picks"><label><input type="radio" name="parent" value="一緒に参加"><span>一緒に参加</span></label><label><input type="radio" name="parent" value="お買い物に行く"><span>お買い物に行く<small>年長さんから</small></span></label></div></div>
+<label><span class="q">いちばん小さいお子さんの学年</span><select name="grade"><option value="">選んでください</option><option>年長</option><option>小学生</option><option>中学生以上</option></select></label>
+<div role="radiogroup" aria-labelledby="bk-p"><span class="q" id="bk-p">おうちの方</span><div class="picks"><label><input type="radio" name="parent" value="一緒に参加"><span>一緒に参加</span></label><label><input type="radio" name="parent" value="お買い物に行く"><span>お買い物に行く</span></label></div></div>
 <label class="trap" aria-hidden="true">この欄は空のままに<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="err" id="bk-err" role="alert"></p>
 <button class="btn" type="submit" id="bk-go">この内容で予約する</button>
@@ -474,11 +473,11 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
 // 見本用。どこにも送らず、この画面の中だけで動く
 (() => {
   const next = (dow, weeks) => { const d = new Date(); d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7 || 7) + weeks * 7); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-  const slots = [[next(6, 1), [2, 0, 3, 1]], [next(3, 2), [3, 3, 3, 3]], [next(5, 3), [3, 2, 3, 3]]].sort()
-    .flatMap(([d, left]) => ['13:00', '13:30', '14:00', '14:30'].map((t, i) => ({ id: d + 'T' + t, left: left[i] })));
+  const slots = [[next(6, 1), [2, 0]], [next(3, 2), [3, 3]], [next(5, 3), [1, 3]]].sort()
+    .flatMap(([d, left]) => ['13:00', '14:30'].map((t, i) => ({ id: d + 'T' + t, left: left[i] })));
   window.bookingDemo = async (body) => {
     await new Promise((r) => setTimeout(r, 400));
-    if (!body) return { ok: true, minutes: 30, maxKids: 4, slots: slots.map((s) => ({ ...s })) };
+    if (!body) return { ok: true, minutes: 90, maxKids: 4, slots: slots.map((s) => ({ ...s })) };
     const s = slots.find((x) => x.id === body.slot);
     if (!s || s.left < 1) return { ok: false, message: 'この時間は、たった今いっぱいになりました。ほかの時間をお選びください。' };
     s.left--; return { ok: true, number: 'R0000-0000' };
@@ -493,7 +492,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
   const $ = (id) => document.getElementById(id);
   const form = $('bk'), lead = $('bk-lead'), err = $('bk-err'), go = $('bk-go');
   const LINE = 'https://lin.ee/53nKj8z';
-  let slots = [], minutes = 30;
+  let slots = [], minutes = 90;
 
   /** 空き状況を読む（bodyなし）か、予約を送る（bodyあり）。例: await call({slot:'2027-01-09T13:00', ...}) */
   const call = window.bookingDemo || (async (body) => {
@@ -524,7 +523,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
     if (!slots.length) return showLine('次の開催日は準備中です。決まりしだいお知らせします。');
     if (!$('bk-kids').options.length) for (let i = 1; i <= data.maxKids; i++) $('bk-kids').add(new Option(i + '人', i));
     const dates = [...new Set(slots.map((s) => s.id.slice(0, 10)))];
-    lead.textContent = `このページからも予約できます。1回${minutes}分です。日にちと時間を選んでください。`;
+    lead.textContent = `このページからも予約できます。1回${minutes}分、500円です。日にちと時間を選んでください。`;
     $('bk-days').replaceChildren(...dates.map((d) => {
       const free = slots.some((s) => s.id.startsWith(d) && s.left > 0);
       return pick('day', d, day(d), free ? '空きあり' : '満席', !free, d === date && free);
@@ -548,7 +547,6 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
     if (!/^0\d{9,10}$/.test(digits)) return stop('電話番号を確かめてください。', 'phone');
     if (!v.grade) return stop('お子さんの学年を選んでください。', 'grade');
     if (!v.parent) return stop('おうちの方の過ごし方を選んでください。');
-    if (v.parent === 'お買い物に行く' && ['年少以下', '年中'].includes(v.grade)) return stop('お買い物に行けるのは、年長さんからです。「一緒に参加」を選んでください。');
     go.disabled = true; go.textContent = '送っています'; err.textContent = '';
     let r;
     try { r = await call({ ...v, phone: digits }); } catch (x) { r = { ok: false, message: '送れたか確かめられませんでした。二重の予約を防ぐため、LINEでお問い合わせください。' }; }
