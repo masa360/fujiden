@@ -225,7 +225,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <section class="hero">
 <div class="txt">
 <h1><span class="nb">動くミニカーの</span><span class="nb">世界へ、</span><br><span class="nb">ダイブしよう！</span></h1>
-<p>カメラ付きの小さなラジコンを、運転席からの映像で走らせる体験です。箕面のUZUUMU（ウズウム）で、不定期に開きます。<span class="nb">90分 500円、</span><span class="nb">年長以上が対象です。</span></p>
+<p>カメラ付きの小さなラジコンを、運転席からの映像で走らせる体験です。箕面のUZUUMU（ウズウム）で、不定期に開きます。<span class="nb">90分 1人500円、</span><span class="nb">年長以上が対象です。</span></p>
 <div class="acts">
 <a class="btn line" href="https://lin.ee/53nKj8z"><svg aria-hidden="true"><use href="#i-line"/></svg>次の開催日をLINEで受け取る</a>
 <a class="btn plain" href="#book">開催日と予約を見る</a>
@@ -245,7 +245,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 </div></div>
 <dl>
 <div><dt>いつ</dt><dd>月に1回は土曜か日曜に、平日にも月2回ほど開きます。日にちは<a href="#book">開催日と予約</a>に出します。LINEでもお知らせします。</dd></div>
-<div><dt>料金と対象年齢</dt><dd class="fee"><b>90分 500円</b><b>年長以上</b></dd></div>
+<div><dt>料金と対象年齢</dt><dd class="fee"><b>90分 1人500円</b><b>年長以上</b></dd></div>
 <div><dt>どこ</dt><dd>大阪府箕面市牧落3丁目3-8 UZUUMU<br><a href="https://www.google.com/maps/search/?api=1&amp;query=UZUUMU%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E7%89%A7%E8%90%BD3%E4%B8%81%E7%9B%AE3-8">地図をひらく</a></dd></div>
 <div><dt>行き方</dt><dd>阪急バス「中小学校前」から歩いて3分、阪急箕面線「牧落駅」から歩いて13分です。</dd></div>
 <div><dt>駐車場</dt><dd>建物の下に、無料の駐車場があります（12台ほど）。ほかのご利用の方がいて、とめられないこともあります。そのときは、近くのコインパーキングをご利用ください。</dd></div>
@@ -523,7 +523,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
     if (!slots.length) return showLine('次の開催日は準備中です。決まりしだいお知らせします。');
     if (!$('bk-kids').options.length) for (let i = 1; i <= data.maxKids; i++) $('bk-kids').add(new Option(i + '人', i));
     const dates = [...new Set(slots.map((s) => s.id.slice(0, 10)))];
-    lead.textContent = `このページからも予約できます。1回${minutes}分、500円です。日にちと時間を選んでください。`;
+    lead.textContent = `このページからも予約できます。1回${minutes}分、1人500円です。日にちと時間を選んでください。`;
     $('bk-days').replaceChildren(...dates.map((d) => {
       const free = slots.some((s) => s.id.startsWith(d) && s.left > 0);
       return pick('day', d, day(d), free ? '空きあり' : '満席', !free, d === date && free);
