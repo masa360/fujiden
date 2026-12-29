@@ -20,7 +20,7 @@
 <style>
 :root{color-scheme:light;--orange:#ED8C00;--navy:#1a1a2e;--road:#43474e;--sign:#0a4c9c;--line:#fff;--soft:#eef0f2;--green:#06C755}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--navy);font:16px/1.8 "Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;overflow-x:clip;line-break:strict}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
@@ -32,6 +32,7 @@ h3{font-size:20px}
 .in{max-width:1120px;margin-inline:auto}
 .lead{margin-top:12px;max-width:38em}
 .nb{display:inline-block}
+p,dd,li{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
 
 /* ボタン。LINEの緑は文字が読めるよう紺の字にする */
@@ -63,7 +64,8 @@ nav svg{width:25px;height:25px}
 .hero .txt{padding:clamp(28px,5vw,72px) max(5vw,18px)}
 .hero h1{font-size:clamp(35px,5.4vw,64px);line-height:1.18;letter-spacing:-.01em}
 .hero p{margin-top:14px;font-weight:700;max-width:30em}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+@media(max-width:480px){.acts .btn{width:100%}}
 .hero img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
 @media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(620px,78vh)}.hero .txt{align-self:center;padding-left:max(5vw,calc((100vw - 1120px)/2))}.hero img{aspect-ratio:auto;position:absolute;inset:0}}
 .hero .pic{position:relative;overflow:hidden}
@@ -191,7 +193,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <symbol id="mini" viewBox="0 0 30 54"><g fill="#15161c"><rect x="0" y="9" width="5" height="10" rx="2"/><rect x="25" y="9" width="5" height="10" rx="2"/><rect x="0" y="36" width="5" height="10" rx="2"/><rect x="25" y="36" width="5" height="10" rx="2"/></g><rect x="2" y="1" width="26" height="52" rx="6" fill="#c9281f"/><path d="M21 1h1a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6h-1c2-1 3-3 3-6V7c0-3-1-5-3-6z" fill="#9c1b14"/><path d="M6 10h18l-1.500 6h-15z" fill="#20242c"/><rect x="11" y="18" width="8" height="4" rx="1.500" fill="#f6c31a"/><rect x="7" y="25" width="16" height="22" rx="2" fill="#8d1812"/><path d="M11 27v18M19 27v18M11 31h8M11 36h8M11 41h8" stroke="#d9dde2" stroke-width="1.600"/></symbol>
 <symbol id="i-again" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#e6f3ff" stop-opacity=".75"/><stop offset="1" stop-color="#e6f3ff" stop-opacity="0"/></linearGradient>
-<radialGradient id="lamp"><stop stop-color="#fff"/><stop offset=".22" stop-color="#e3efff" stop-opacity=".95"/><stop offset=".5" stop-color="#8fb4ff" stop-opacity=".45"/><stop offset="1" stop-color="#5f86ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="lamp"><stop stop-color="#fff"/><stop offset=".16" stop-color="#eaf3ff"/><stop offset=".34" stop-color="#86b6ff" stop-opacity=".62"/><stop offset=".62" stop-color="#5f8dff" stop-opacity=".2"/><stop offset="1" stop-color="#5f86ff" stop-opacity="0"/></radialGradient>
 </svg>
 
 <header><div class="in">
@@ -214,7 +216,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 </div>
 </div>
 <div class="pic"><img src="assets/parking.jpg" width="1200" height="900" alt="小さな駐車場で、白線の間にバックで入ろうとしている黄色いカメラ付きミニラジコン">
-<svg class="lamps" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><ellipse cx="800" cy="775" rx="250" ry="120" fill="url(#lamp)" opacity=".42" transform="rotate(-24 800 775)"/><circle cx="735" cy="683" r="118" fill="url(#lamp)"/><circle cx="843" cy="636" r="118" fill="url(#lamp)"/></g></svg></div>
+<svg class="lamps" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><ellipse cx="800" cy="775" rx="250" ry="120" fill="url(#lamp)" opacity=".42" transform="rotate(-24 800 775)"/><circle cx="735" cy="683" r="104" fill="url(#lamp)"/><circle cx="843" cy="636" r="104" fill="url(#lamp)"/><path d="M735 583l7 93 93 7-93 7-7 93-7-93-93-7 93-7zM843 546l6 84 84 6-84 6-6 84-6-84-84-6 84-6z" fill="#fff" opacity=".85"/></g></svg></div>
 </section>
 
 <section class="band place" id="place"><div class="in">
@@ -316,7 +318,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 
 <section class="band trip"><div class="in two">
 <div>
-<h2>出張イベント、<span class="nb">受け付けています</span></h2>
+<h2><span class="nb">出張イベント、</span><span class="nb">受け付けています</span></h2>
 <p class="lead">住宅会社やお店の親子イベントに、コース一式を持って伺います。</p>
 <a class="btn line" href="https://lin.ee/53nKj8z"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで相談する</a>
 </div>
@@ -334,7 +336,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 </div></section>
 
 <section class="band end"><div class="in">
-<h2>次の開催日を、<span class="nb">LINEで受け取る</span></h2>
+<h2><span class="nb">次の開催日を、</span><span class="nb">LINEで受け取る</span></h2>
 <p class="lead">体験の質問や、イベントの相談もLINEでどうぞ。</p>
 <div class="acts"><a class="btn plain" href="https://lin.ee/53nKj8z"><svg aria-hidden="true" style="color:#06a648"><use href="#i-line"/></svg>LINEで友だちになる</a></div>
 </div></section>
