@@ -77,6 +77,8 @@ nav svg{width:25px;height:25px}
 .size{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .size text{font-family:inherit;font-weight:900;font-size:46px}
 
+@media(max-width:859px){.hero .pic{order:-1}.hero .txt{padding-block:22px 30px}.hero .acts{margin-top:18px}}
+
 /* 会場。道路の案内標識 */
 .place{background:var(--road);color:#fff}
 .place .in{display:grid;gap:32px}
@@ -96,13 +98,13 @@ nav svg{width:25px;height:25px}
 @media(min-width:860px){.place .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.sign b{font-size:clamp(40px,5.2vw,58px)}}
 
 /* 開催日と予約 */
-.book{background:#fff}
+.book{background:#fdf0d9}
 .book fieldset{border:0;margin:26px 0 0;padding:0}
 .book legend,.book .q{font-weight:900;font-size:18px;padding:0;margin-bottom:10px;display:block}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
 .picks label{position:relative;display:block}
 .picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.picks span{display:grid;place-content:center;text-align:center;min-height:58px;padding:8px 10px;border:2px solid var(--navy);border-radius:10px;font-weight:700;line-height:1.35}
+.picks span{display:grid;place-content:center;text-align:center;min-height:58px;padding:8px 10px;border:2px solid var(--navy);border-radius:10px;font-weight:700;line-height:1.35;background:#fff}
 .picks small{font-size:14px;font-weight:400}
 .picks input:checked+span{background:var(--navy);color:#fff}
 .picks input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
@@ -113,7 +115,10 @@ nav svg{width:25px;height:25px}
 .ask .picks input{min-height:0;padding:0;border:0}
 .ask .picks{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .trap{position:absolute;left:-9999px}
-.easy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:18px 0 26px;padding:18px;border-radius:14px;background:var(--soft);max-width:640px}
+.easy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:18px 0 26px;padding:18px;border-radius:14px;background:#fff;max-width:640px}
+.bar .pair{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.bar .go{background:var(--orange)}
+.bar .btn{padding-inline:10px;font-size:16px}
 .easy p{font-weight:900;font-size:17px;line-height:1.5;margin:0}
 @media(max-width:480px){.easy .btn{width:100%}}
 .book button{border:0;cursor:pointer;font-family:inherit;background:var(--orange);color:var(--navy);width:100%;max-width:640px}
@@ -140,9 +145,10 @@ figcaption{color:#fff;font-size:14px;padding:8px 8px 2px;line-height:1.6}
 .stage .fx{opacity:0}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .again{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border:2px solid #8b919a;border-radius:10px;background:none;color:#fff;font:700 14px/1.3 inherit;font-family:inherit;cursor:pointer;transition:transform .09s ease-out,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.again{width:44px;padding:0;justify-content:center;border-radius:50%}
 .again[hidden]{display:none}
 .again:active{transform:scale(.95);background:#5b616a}
-.again svg{width:16px;height:16px}
+.again svg{width:19px;height:19px}
 .bays :focus-visible{outline-color:#fff}
 .bays p{color:#eceef0;margin-top:4px}
 @media(min-width:760px){.bays{grid-template-columns:repeat(3,minmax(0,1fr))}.bays li{border-top:0;border-left:6px solid #fff}.bays li:first-child{border-left:0}}
@@ -221,10 +227,10 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <p>カメラ付きの小さなラジコンを、運転席からの映像で走らせる体験です。箕面のUZUUMU（ウズウム）で、不定期に開きます。</p>
 <div class="acts">
 <a class="btn line" href="https://lin.ee/53nKj8z"><svg aria-hidden="true"><use href="#i-line"/></svg>次の開催日をLINEで受け取る</a>
-<a class="btn plain" href="#place">会場を見る</a>
+<a class="btn plain" href="#book">開催日と予約を見る</a>
 </div>
 </div>
-<div class="pic"><img src="assets/parking.jpg" width="1200" height="900" alt="小さな駐車場で、白線の間にバックで入ろうとしている黄色いカメラ付きミニラジコン。全長は約6センチで、マッチ棒より少し長い">
+<div class="pic"><img src="assets/parking.webp" fetchpriority="high" width="1200" height="900" alt="小さな駐車場で、白線の間にバックで入ろうとしている黄色いカメラ付きミニラジコン。全長は約6センチで、マッチ棒より少し長い">
 <svg class="lamps" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><ellipse cx="800" cy="775" rx="250" ry="120" fill="url(#lamp)" opacity=".42" transform="rotate(-24 800 775)"/><circle cx="735" cy="683" r="104" fill="url(#lamp)"/><circle cx="843" cy="636" r="104" fill="url(#lamp)"/><path d="M735 583l7 93 93 7-93 7-7 93-7-93-93-7 93-7zM843 546l6 84 84 6-84 6-6 84-6-84-84-6 84-6z" fill="#fff" opacity=".85"/></g></svg>
 <svg class="size" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(390 495) rotate(62.0)"><rect x="6" y="-2" width="308" height="16" rx="3" fill="#1a1a2e" opacity=".35"/><rect x="8" y="-7" width="304" height="14" rx="2" fill="#f3d9a4"/><rect x="8" y="2" width="304" height="5" rx="2" fill="#cfa766"/><rect x="0" y="-12" width="38" height="24" rx="12" fill="#d8322a"/><rect x="7" y="-8" width="18" height="6" rx="3" fill="#fff" opacity=".45"/></g><path d="M502 436L678 767M480 447L523 424M531 491L544 484M560 546L574 539M590 601L603 594M619 656L632 649M648 712L662 704M657 778L699 755" fill="none" stroke="#1a1a2e" stroke-width="15" stroke-linecap="round"/><path d="M502 436L678 767M480 447L523 424M531 491L544 484M560 546L574 539M590 601L603 594M619 656L632 649M648 712L662 704M657 778L699 755" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="290" y="804" width="326" height="72" rx="16" fill="#1a1a2e"/><text fill="#fff" x="453" y="854" text-anchor="middle">マッチ棒 5cm</text><rect x="632" y="804" width="284" height="72" rx="16" fill="#ffc21a"/><text fill="#1a1a2e" x="774" y="854" text-anchor="middle">全長 約6cm</text></svg></div>
 </section>
@@ -237,12 +243,56 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <h2>不定期開催の体験会</h2>
 </div></div>
 <dl>
-<div><dt>いつ</dt><dd>月に1回は土曜か日曜に、平日にも月2回ほど開きます。日にちは決まりしだい、LINEでお知らせします。料金と対象年齢も、そのときに一緒にお伝えします。</dd></div>
+<div><dt>いつ</dt><dd>月に1回は土曜か日曜に、平日にも月2回ほど開きます。日にちは<a href="#book">開催日と予約</a>に出します。LINEでもお知らせします。</dd></div>
+<div><dt>料金と対象年齢</dt><dd>準備中です。開催日と一緒にLINEでお知らせします。</dd></div>
 <div><dt>どこ</dt><dd>大阪府箕面市牧落3丁目3-8 UZUUMU<br><a href="https://www.google.com/maps/search/?api=1&amp;query=UZUUMU%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E7%89%A7%E8%90%BD3%E4%B8%81%E7%9B%AE3-8">地図をひらく</a></dd></div>
 <div><dt>行き方</dt><dd>阪急バス「中小学校前」から歩いて3分、阪急箕面線「牧落駅」から歩いて13分です。</dd></div>
 <div><dt>駐車場</dt><dd>建物の下に、無料の駐車場があります（12台ほど）。ほかのご利用の方がいて、とめられないこともあります。そのときは、近くのコインパーキングをご利用ください。</dd></div>
 <div><dt>ご注意</dt><dd>常設のお店ではありません。開催日のほかは、ラジコンは置いていません。</dd></div>
 </dl>
+</div></section>
+
+<section class="band" id="play"><div class="in">
+<div class="view">
+<div>
+<h2><span class="nb">床から3センチの、</span><span class="nb">運転席で走る</span></h2>
+<p class="lead">車の屋根にカメラがのっています。その映像を見ながらハンドルを切ると、机の脚はビルに、ソファの下はトンネルに見えてきます。</p>
+<p class="lead">上から見れば簡単な道も、運転席からは先が見えません。「どうしたら通れる？」と考えるところから、遊びが始まります。</p>
+</div>
+<figure><img src="assets/driver-view-wide.webp" width="1000" height="550" loading="lazy" alt="床すれすれのカメラから見た、ソファの下の景色"><figcaption>カメラから見た、ソファの下</figcaption></figure>
+</div>
+<ul class="bays">
+<li data-run="park"><div class="stage"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 17h240" stroke="#5a6069" stroke-width="6"/><path d="M48 14v84M120 14v84M192 14v84" stroke="#fff" stroke-width="6"/><use href="#mini" x="69" y="27" width="30" height="54" transform="rotate(180 84 54)"/><g class="car" transform="translate(156 57) rotate(180)"><g class="body"><g class="fx beam"><path d="M-12-25-24-62H0L-6-25zM6-25 0-62h24L12-25z" fill="url(#beam)"/></g><use href="#car" x="-15" y="-27" width="30" height="54"/><g class="fx rear"><circle cx="-8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><circle cx="8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><rect x="-10.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/><rect x="5.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/></g></g></g></svg></div>
+<div class="head"><h3>駐車する</h3><button class="again" type="button" hidden aria-label="駐車するようすを、もう一度見る"><svg aria-hidden="true"><use href="#i-again"/></svg></button></div><p>白い線の中に、ぴたっと止めます。</p></li>
+<li data-run="curve"><div class="stage"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M-34 122C90 122 70 34 124 34s34 86 150 86" fill="none" stroke="#fff" stroke-width="54"/><path d="M-34 122C90 122 70 34 124 34s34 86 150 86" fill="none" stroke="#6a7079" stroke-width="47"/><g transform="translate(124 112)"><path d="M0 10v22" stroke="#e07a10" stroke-width="4" stroke-linecap="round"/><circle r="12" fill="#e07a10"/><circle r="8.500" fill="#b9d3e6"/><path d="M-5.500 2.500A6 6 0 0 1 1-5.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle class="fx glint" r="8.500" fill="#fff"/></g><g class="car" transform="translate(206.200 104.900) rotate(119.900)"><g class="body"><g class="fx beam"><path d="M-12-25-24-62H0L-6-25zM6-25 0-62h24L12-25z" fill="url(#beam)"/></g><use href="#car" x="-15" y="-27" width="30" height="54"/><g class="fx rear"><circle cx="-8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><circle cx="8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><rect x="-10.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/><rect x="5.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/></g></g></g></svg></div>
+<div class="head"><h3>カーブを抜ける</h3><button class="again" type="button" hidden aria-label="カーブを抜けるようすを、もう一度見る"><svg aria-hidden="true"><use href="#i-again"/></svg></button></div><p>ミラーを見ながら、S字の細い道を進みます。</p></li>
+<li data-run="tunnel"><div class="stage"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 45h240v68H0z" fill="#fff"/><path d="M0 49h240v60H0z" fill="#6a7079"/><path d="M92 49h84v60H92z" fill="#15161c"/><g class="car" transform="translate(207 79) rotate(90)"><g class="body"><g class="fx beam"><path d="M-12-25-24-62H0L-6-25zM6-25 0-62h24L12-25z" fill="url(#beam)"/></g><use href="#car" x="-15" y="-27" width="30" height="54"/><g class="fx rear"><circle cx="-8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><circle cx="8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><rect x="-10.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/><rect x="5.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/></g></g></g><path d="M98 28h72v102H98z" fill="#a7adb5"/><path d="M98 28h72v8H98z" fill="#c4c9cf"/><path d="M98 28h9v102h-9zM161 28h9v102h-9z" fill="#dfe2e6"/><rect x="112" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect x="124" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect x="136" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect x="148" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect class="fx win" x="112" y="70" width="8" height="18" rx="3" fill="#ffe08a"/><rect class="fx win" x="124" y="70" width="8" height="18" rx="3" fill="#ffe08a"/><rect class="fx win" x="136" y="70" width="8" height="18" rx="3" fill="#ffe08a"/><rect class="fx win" x="148" y="70" width="8" height="18" rx="3" fill="#ffe08a"/></svg></div>
+<div class="head"><h3>トンネルをくぐる</h3><button class="again" type="button" hidden aria-label="トンネルをくぐるようすを、もう一度見る"><svg aria-hidden="true"><use href="#i-again"/></svg></button></div><p>先の見えない道を、映像だけで走ります。コースはその場で組み替えます。</p></li>
+</ul>
+<p class="lv"><b>はじめての子は、</b>上から見て走らせるところから。慣れてきたら、カメラの映像だけに挑戦します。</p>
+</div></section>
+
+<section class="band rules"><div class="in two">
+<div>
+<h2>おうちの方へ</h2>
+<ul>
+<li>年長さんからは、遊んでいる間、おうちの方はお買い物に行っていただけます。もちろん、一緒の参加も歓迎です</li>
+<li>お買い物の間の連絡先を、受付でうかがいます</li>
+<li>走り回らず、室内で遊べます。暑い日や寒い日にも向いています</li>
+<li>車は軽くて、ゆっくり走ります</li>
+<li>「なんで通れない？」と、子どもが自分から考えはじめる遊びです</li>
+</ul>
+</div>
+<div>
+<h2>車とのやくそく</h2>
+<ul>
+<li>ハンドルは、やさしく半回転まで</li>
+<li>車を手で押したり、引いたりしない</li>
+<li>カメラにはさわらない</li>
+<li>わざとぶつけない</li>
+<li>電池は15分ほど。交代で遊ぼう</li>
+</ul>
+</div>
 </div></section>
 
 <section class="band book" id="book"><div class="in">
@@ -269,49 +319,6 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <div class="done" id="bk-done" tabindex="-1" hidden></div>
 </div></section>
 
-
-<section class="band" id="play"><div class="in">
-<div class="view">
-<div>
-<h2><span class="nb">床から3センチの、</span><span class="nb">運転席で走る</span></h2>
-<p class="lead">車の屋根にカメラがのっています。その映像を見ながらハンドルを切ると、机の脚はビルに、ソファの下はトンネルに見えてきます。</p>
-<p class="lead">上から見れば簡単な道も、運転席からは先が見えません。「どうしたら通れる？」と考えるところから、遊びが始まります。</p>
-</div>
-<figure><img src="assets/driver-view-wide.jpg" width="1000" height="550" loading="lazy" alt="床すれすれのカメラから見た、ソファの下の景色"><figcaption>カメラから見た、ソファの下</figcaption></figure>
-</div>
-<ul class="bays">
-<li data-run="park"><div class="stage"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 17h240" stroke="#5a6069" stroke-width="6"/><path d="M48 14v84M120 14v84M192 14v84" stroke="#fff" stroke-width="6"/><use href="#mini" x="69" y="27" width="30" height="54" transform="rotate(180 84 54)"/><g class="car" transform="translate(156 57) rotate(180)"><g class="body"><g class="fx beam"><path d="M-12-25-24-62H0L-6-25zM6-25 0-62h24L12-25z" fill="url(#beam)"/></g><use href="#car" x="-15" y="-27" width="30" height="54"/><g class="fx rear"><circle cx="-8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><circle cx="8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><rect x="-10.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/><rect x="5.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/></g></g></g></svg></div>
-<div class="head"><h3>駐車する</h3><button class="again" type="button" hidden aria-label="駐車するようすを、もう一度見る"><svg aria-hidden="true"><use href="#i-again"/></svg>もう一度</button></div><p>白い線の中に、ぴたっと止めます。</p></li>
-<li data-run="curve"><div class="stage"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M-34 122C90 122 70 34 124 34s34 86 150 86" fill="none" stroke="#fff" stroke-width="54"/><path d="M-34 122C90 122 70 34 124 34s34 86 150 86" fill="none" stroke="#6a7079" stroke-width="47"/><g transform="translate(124 112)"><path d="M0 10v22" stroke="#e07a10" stroke-width="4" stroke-linecap="round"/><circle r="12" fill="#e07a10"/><circle r="8.500" fill="#b9d3e6"/><path d="M-5.500 2.500A6 6 0 0 1 1-5.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle class="fx glint" r="8.500" fill="#fff"/></g><g class="car" transform="translate(206.200 104.900) rotate(119.900)"><g class="body"><g class="fx beam"><path d="M-12-25-24-62H0L-6-25zM6-25 0-62h24L12-25z" fill="url(#beam)"/></g><use href="#car" x="-15" y="-27" width="30" height="54"/><g class="fx rear"><circle cx="-8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><circle cx="8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><rect x="-10.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/><rect x="5.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/></g></g></g></svg></div>
-<div class="head"><h3>カーブを抜ける</h3><button class="again" type="button" hidden aria-label="カーブを抜けるようすを、もう一度見る"><svg aria-hidden="true"><use href="#i-again"/></svg>もう一度</button></div><p>ミラーを見ながら、S字の細い道を進みます。</p></li>
-<li data-run="tunnel"><div class="stage"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 45h240v68H0z" fill="#fff"/><path d="M0 49h240v60H0z" fill="#6a7079"/><path d="M92 49h84v60H92z" fill="#15161c"/><g class="car" transform="translate(207 79) rotate(90)"><g class="body"><g class="fx beam"><path d="M-12-25-24-62H0L-6-25zM6-25 0-62h24L12-25z" fill="url(#beam)"/></g><use href="#car" x="-15" y="-27" width="30" height="54"/><g class="fx rear"><circle cx="-8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><circle cx="8" cy="25" r="5" fill="#ff5a4d" opacity=".55"/><rect x="-10.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/><rect x="5.500" y="23" width="5" height="2.500" rx="1" fill="#fff"/></g></g></g><path d="M98 28h72v102H98z" fill="#a7adb5"/><path d="M98 28h72v8H98z" fill="#c4c9cf"/><path d="M98 28h9v102h-9zM161 28h9v102h-9z" fill="#dfe2e6"/><rect x="112" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect x="124" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect x="136" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect x="148" y="70" width="8" height="18" rx="3" fill="#757c86"/><rect class="fx win" x="112" y="70" width="8" height="18" rx="3" fill="#ffe08a"/><rect class="fx win" x="124" y="70" width="8" height="18" rx="3" fill="#ffe08a"/><rect class="fx win" x="136" y="70" width="8" height="18" rx="3" fill="#ffe08a"/><rect class="fx win" x="148" y="70" width="8" height="18" rx="3" fill="#ffe08a"/></svg></div>
-<div class="head"><h3>トンネルをくぐる</h3><button class="again" type="button" hidden aria-label="トンネルをくぐるようすを、もう一度見る"><svg aria-hidden="true"><use href="#i-again"/></svg>もう一度</button></div><p>先の見えない道を、映像だけで走ります。コースはその場で組み替えます。</p></li>
-</ul>
-<p class="lv"><b>はじめての子は、</b>上から見て走らせるところから。慣れてきたら、カメラの映像だけに挑戦します。</p>
-</div></section>
-
-<section class="band rules"><div class="in two">
-<div>
-<h2>車とのやくそく</h2>
-<ul>
-<li>ハンドルは、やさしく半回転まで</li>
-<li>車を手で押したり、引いたりしない</li>
-<li>カメラにはさわらない</li>
-<li>わざとぶつけない</li>
-<li>電池は15分ほど。交代で遊ぼう</li>
-</ul>
-</div>
-<div>
-<h2>おうちの方へ</h2>
-<ul>
-<li>年長さんからは、遊んでいる間、おうちの方はお買い物に行っていただけます。もちろん、一緒の参加も歓迎です</li>
-<li>お買い物の間の連絡先を、受付でうかがいます</li>
-<li>走り回らず、室内で遊べます。暑い日や寒い日にも向いています</li>
-<li>車は軽くて、ゆっくり走ります</li>
-<li>「なんで通れない？」と、子どもが自分から考えはじめる遊びです</li>
-</ul>
-</div>
-</div></section>
 
 <section class="band cook"><div class="in">
 <h2>「消費」から「自炊」へ</h2>
@@ -360,11 +367,11 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <p>&copy; ふじた電気探求所　写真はイメージです</p>
 </div></footer>
 
-<div class="bar"><a class="btn line" href="https://lin.ee/53nKj8z"><svg aria-hidden="true"><use href="#i-line"/></svg>開催日をLINEで受け取る</a></div>
+<div class="bar"><div class="pair"><a class="btn go" href="#book">日にちを見て予約</a><a class="btn line" href="https://lin.ee/53nKj8z"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで案内</a></div></div>
 <script>
 { // 最初の画面のLINEボタンが見えている間は、下の固定ボタンを隠す
-const bar=document.querySelector('.bar'),first=document.querySelector('.hero .line');
-if('IntersectionObserver' in window)new IntersectionObserver(e=>{bar.hidden=e[0].isIntersecting}).observe(first);
+const bar=document.querySelector('.bar'),seen=new Set();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));bar.hidden=seen.size>0});document.querySelectorAll('.hero .line,#book,.end .btn').forEach(el=>io.observe(el))}
 }
 </script>
 
@@ -517,7 +524,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{bar.hidden=e[0]
     if (!slots.length) return showLine('次の開催日は準備中です。決まりしだいお知らせします。');
     if (!$('bk-kids').options.length) for (let i = 1; i <= data.maxKids; i++) $('bk-kids').add(new Option(i + '人', i));
     const dates = [...new Set(slots.map((s) => s.id.slice(0, 10)))];
-    lead.textContent = `1回${minutes}分です。日にちと時間を選んでください。`;
+    lead.textContent = `このページからも予約できます。1回${minutes}分です。日にちと時間を選んでください。`;
     $('bk-days').replaceChildren(...dates.map((d) => {
       const free = slots.some((s) => s.id.startsWith(d) && s.left > 0);
       return pick('day', d, day(d), free ? '空きあり' : '満席', !free, d === date && free);
