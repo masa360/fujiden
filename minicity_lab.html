@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ふじた電気探求所｜箕面で不定期開催のミニラジコン体験</title>
+<meta name="claude:search" content="ミニラジコン体験を紹介する1枚のページの見本。運転席からの映像で走らせる遊び、会場への行き方、予約の見本を読める。小さな車が駐車、カーブ、トンネルを走る絵が動く。">
 <meta name="description" content="カメラ付きの小さなラジコンを、運転席からの映像で走らせる室内の体験です。箕面のUZUUMU（ウズウム）で不定期に開催。次の開催日はLINEでお知らせします。">
 <link rel="canonical" href="https://fujiden.vercel.app/">
 <!-- LINEやSNSで送ったときに出るカード -->
@@ -38,7 +39,7 @@ p,dd,li{text-wrap:pretty}
 /* ボタン。LINEの緑は文字が読めるよう紺の字にする */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:10px 24px;border-radius:10px;font-weight:900;font-size:17px;line-height:1.35;text-decoration:none}
 /* 押すと沈む、厚みのあるボタン */
-.btn{box-shadow:0 4px 0 var(--edge);transition:transform .09s ease-out,box-shadow .09s ease-out;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn{--edge:#b56900;box-shadow:0 4px 0 var(--edge);transition:transform .09s ease-out,box-shadow .09s ease-out;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .line{background:var(--green);color:#06210f;--edge:#04893c}
 .plain{background:#fff;color:var(--navy);--edge:#b56900}
@@ -441,7 +442,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{bar.hidden=e[0]
   const seen = new IntersectionObserver((list) => list.filter((e) => e.isIntersecting).forEach((e, i) => {
     seen.unobserve(e.target);
     setTimeout(run, i * 450, e.target.closest('[data-run]')); // 横に3つ並ぶ画面では、順番に走り出す
-  }), { threshold: .75 });
+  }), { threshold: .75, rootMargin: '-80px 0px -72px' });
   items.forEach((item) => {
     const stage = item.querySelector('.stage'), again = item.querySelector('.again');
     if (stage.getBoundingClientRect().top > innerHeight) item.querySelector('.car').classList.add('wait');
