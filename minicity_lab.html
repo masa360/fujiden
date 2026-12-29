@@ -440,7 +440,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{bar.hidden=e[0]
   const items = [...document.querySelectorAll('[data-run]')];
   const seen = new IntersectionObserver((list) => list.filter((e) => e.isIntersecting).forEach((e, i) => {
     seen.unobserve(e.target);
-    setTimeout(run, i * 450, e.target); // 横に3つ並ぶ画面では、順番に走り出す
+    setTimeout(run, i * 450, e.target.closest('[data-run]')); // 横に3つ並ぶ画面では、順番に走り出す
   }), { threshold: .75 });
   items.forEach((item) => {
     const stage = item.querySelector('.stage'), again = item.querySelector('.again');
