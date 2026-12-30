@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ふじた電気探求所｜箕面で不定期開催のミニラジコン体験</title>
 <meta name="claude:search" content="ミニラジコン体験を紹介する1枚のページの見本。運転席からの映像で走らせる遊び、会場への行き方、予約の見本を読める。小さな車が駐車、カーブ、トンネルを走る絵が動く。">
-<meta name="description" content="カメラ付きの小さなラジコンを、運転席からの映像で走らせる室内の体験です。箕面のUZUUMU（ウズウム）で不定期に開催。90分1人500円、年長以上。次の開催日はLINEでお知らせします。">
+<meta name="description" content="カメラ付きの小さなラジコンを、運転席からの映像で走らせる室内の体験です。箕面のUZUUMU（ウズウム）で不定期に開催。90分1人500円、年長から小学生まで。次の開催日はLINEでお知らせします。">
 <link rel="canonical" href="https://fujiden.vercel.app/">
 <!-- LINEやSNSで送ったときに出るカード -->
 <meta property="og:type" content="website">
@@ -205,8 +205,6 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 .bar .btn{width:100%;min-height:50px;margin-bottom:4px}
 @media(min-width:860px){.bar{display:none}footer{padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}.lane i{display:none}}
-/* 見本だけ。答え待ちの印 */
-.about mark{display:table;background:#fff3c4;color:#5a4300;border:2px dashed #c79300;border-radius:8px;padding:2px 10px;margin:4px 0;font-weight:700}
 </style>
 </head>
 <body>
@@ -252,7 +250,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <dl>
 <div><dt>何をする</dt><dd><b><span class="nb">約6センチの車を、</span><span class="nb">カメラの映像で運転</span></b>駐車、カーブ、トンネルに挑戦</dd></div>
 <div><dt>どこで</dt><dd><b><span class="nb">箕面市牧落の</span><span class="nb">UZUUMU</span></b>室内で、不定期に開催</dd></div>
-<div><dt>だれが</dt><dd><b>年長以上</b><mark>上の年齢は確認中</mark>ラジコンがはじめてでも遊べる</dd></div>
+<div><dt>だれが</dt><dd><b>年長から小学生まで</b>大人が代わりに操作してもOK</dd></div>
 <div><dt>何人で</dt><dd><b>1回に、子ども3人まで</b>充電が切れたら、別の車に乗りかえ</dd></div>
 <div><dt>いくら</dt><dd><b>90分 1人500円</b></dd></div>
 <div><dt>親は</dt><dd><b><span class="nb">90分、</span><span class="nb">お買い物へ行ける</span></b>一緒の参加も歓迎</dd></div>
@@ -329,7 +327,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <label><span class="q">お名前</span><input name="name" autocomplete="name" maxlength="40"></label>
 <label><span class="q">電話番号</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
 <label><span class="q">お子さんの人数</span><select name="kids" id="bk-kids"></select></label>
-<label><span class="q">いちばん小さいお子さんの学年</span><select name="grade"><option value="">選んでください</option><option>年長</option><option>小学生</option><option>中学生以上</option></select></label>
+<label><span class="q">いちばん小さいお子さんの学年</span><select name="grade"><option value="">選んでください</option><option>年長</option><option>小学生</option></select></label>
 <div role="radiogroup" aria-labelledby="bk-p"><span class="q" id="bk-p">おうちの方</span><div class="picks"><label><input type="radio" name="parent" value="一緒に参加"><span>一緒に参加</span></label><label><input type="radio" name="parent" value="お買い物に行く"><span>お買い物に行く</span></label></div></div>
 <label class="trap" aria-hidden="true">この欄は空のままに<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="err" id="bk-err" role="alert"></p>
@@ -554,7 +552,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
     slots = data.slots; minutes = data.minutes; maxKids = data.maxKids;
     if (!slots.length) return showLine('次の開催日は準備中です。決まりしだいお知らせします。');
     const dates = [...new Set(slots.map((s) => s.id.slice(0, 10)))];
-    lead.textContent = `このページからも予約できます。1回${minutes}分、1人500円、子どもは合計${maxKids}人までです。日にちと時間を選んでください。`;
+    lead.textContent = `このページからも予約できます。1回${minutes}分、1人500円、年長から小学生まで、合計${maxKids}人の定員です。日にちと時間を選んでください。`;
     $('bk-days').replaceChildren(...dates.map((d) => {
       const free = slots.some((s) => s.id.startsWith(d) && s.left > 0);
       return pick('day', d, day(d), free ? '空きあり' : '満席', !free, d === date && free);
