@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ふじた電気探求所｜箕面で不定期開催のミニラジコン体験</title>
-<meta name="description" content="カメラ付きの小さなラジコンを、運転席からの映像で走らせる室内の体験です。箕面のUZUUMU（ウズウム）で不定期に開催。次の開催日はLINEでお知らせします。">
+<meta name="description" content="カメラ付きの小さなラジコンを、運転席からの映像で走らせる室内の体験です。箕面のUZUUMU（ウズウム）で不定期に開催。90分1人500円、年長以上。次の開催日はLINEでお知らせします。">
 <link rel="canonical" href="https://fujiden.vercel.app/">
 <!-- LINEやSNSで送ったときに出るカード -->
 <meta property="og:type" content="website">
@@ -78,6 +78,16 @@ nav svg{width:25px;height:25px}
 
 @media(max-width:859px){.hero .pic{order:-1}.hero .txt{padding-block:22px 30px}.hero .acts{margin-top:18px}}
 
+/* どんな体験かの一覧 */
+.about{padding-block:clamp(34px,5vw,60px)}
+.about dl{display:grid;margin-top:14px}
+.about dl>div{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding-block:12px;border-top:2px solid #e3e6ea}
+.about dl>div:first-child{border-top:0}
+.about dt{font-weight:700;color:#8a5200;line-height:1.6}
+.about dd{font-size:15px;line-height:1.7}
+.about dd b{display:block;font-size:19px;font-weight:900;line-height:1.45}
+@media(min-width:860px){.about dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:26px}.about dl>div,.about dl>div:first-child{grid-template-columns:1fr;align-content:start;gap:4px;border-top:3px solid var(--navy);padding-block:14px 0}.about dd b{font-size:21px}}
+
 /* 会場。道路の案内標識 */
 .place{background:var(--road);color:#fff}
 .place .in{display:grid;gap:32px}
@@ -93,7 +103,6 @@ nav svg{width:25px;height:25px}
 .place dl>div:last-child{padding-bottom:0}
 .place dt{font-weight:900;font-size:18px}
 .place dd{color:#eceef0}
-.place .fee{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:22px;line-height:1.6}
 .place dd a{color:#fff;font-weight:700}
 @media(min-width:860px){.place .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.sign b{font-size:clamp(40px,5.2vw,58px)}}
 
@@ -192,7 +201,7 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <section class="hero">
 <div class="txt">
 <h1><span class="nb">動くミニカーの</span><span class="nb">世界へ、</span><br><span class="nb">ダイブしよう！</span></h1>
-<p>カメラ付きの小さなラジコンを、運転席からの映像で走らせる体験です。箕面のUZUUMU（ウズウム）で、不定期に開きます。<span class="nb">90分 1人500円、</span><span class="nb">年長以上が対象です。</span></p>
+<p>カメラ付きの小さなラジコンを、運転席からの映像で走らせる体験です。箕面のUZUUMU（ウズウム）で、不定期に開きます。</p>
 <div class="acts">
 <a class="btn line" href="https://lin.ee/53nKj8z"><svg aria-hidden="true"><use href="#i-line"/></svg>次の開催日をLINEで受け取る</a>
 <a class="btn plain" href="#place">会場を見る</a>
@@ -203,6 +212,18 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 <svg class="size" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(390 495) rotate(62.0)"><rect x="6" y="-2" width="308" height="16" rx="3" fill="#1a1a2e" opacity=".35"/><rect x="8" y="-7" width="304" height="14" rx="2" fill="#f3d9a4"/><rect x="8" y="2" width="304" height="5" rx="2" fill="#cfa766"/><rect x="0" y="-12" width="38" height="24" rx="12" fill="#d8322a"/><rect x="7" y="-8" width="18" height="6" rx="3" fill="#fff" opacity=".45"/></g><path d="M502 436L678 767M480 447L523 424M531 491L544 484M560 546L574 539M590 601L603 594M619 656L632 649M648 712L662 704M657 778L699 755" fill="none" stroke="#1a1a2e" stroke-width="15" stroke-linecap="round"/><path d="M502 436L678 767M480 447L523 424M531 491L544 484M560 546L574 539M590 601L603 594M619 656L632 649M648 712L662 704M657 778L699 755" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="290" y="804" width="326" height="72" rx="16" fill="#1a1a2e"/><text fill="#fff" x="453" y="854" text-anchor="middle">マッチ棒 5cm</text><rect x="632" y="804" width="284" height="72" rx="16" fill="#ffc21a"/><text fill="#1a1a2e" x="774" y="854" text-anchor="middle">全長 約6cm</text></svg></div>
 </section>
 
+<section class="band about" id="about"><div class="in">
+<h2>どんな体験？</h2>
+<dl>
+<div><dt>何をする</dt><dd><b>6センチの車を、車のカメラの映像で運転</b>駐車、カーブ、トンネルに挑戦します。</dd></div>
+<div><dt>どこで</dt><dd><b>箕面市牧落のUZUUMU</b>室内です。開催は不定期です。</dd></div>
+<div><dt>だれが</dt><dd><b>年長以上</b><!--AGE-->ラジコンがはじめての子も遊べます。</dd></div>
+<div><dt>何人で</dt><dd><b>1回に3組まで</b><!--KIDS-->車は交代で使います。</dd></div>
+<div><dt>いくら</dt><dd><b>90分 1人500円</b></dd></div>
+<div><dt>親は</dt><dd><b>その間に、お買い物へ行ける</b>一緒の参加も歓迎です。</dd></div>
+</dl>
+</div></section>
+
 <section class="band place" id="place"><div class="in">
 <div class="sign"><div>
 <svg viewBox="0 0 54 76" aria-hidden="true"><path fill="#fff" d="M27 0 54 32H38v44H16V32H0z"/></svg>
@@ -212,7 +233,6 @@ footer a{display:inline-block;padding:8px 14px 8px 0}
 </div></div>
 <dl>
 <div><dt>いつ</dt><dd>月に1回は土曜か日曜に、平日にも月2回ほど開きます。日にちは決まりしだい、LINEでお知らせします。</dd></div>
-<div><dt>料金と対象年齢</dt><dd class="fee"><b>90分 1人500円</b><b>年長以上</b></dd></div>
 <div><dt>どこ</dt><dd>大阪府箕面市牧落3丁目3-8 UZUUMU<br><a href="https://www.google.com/maps/search/?api=1&amp;query=UZUUMU%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E7%89%A7%E8%90%BD3%E4%B8%81%E7%9B%AE3-8">地図をひらく</a></dd></div>
 <div><dt>行き方</dt><dd>阪急バス「中小学校前」から歩いて3分、阪急箕面線「牧落駅」から歩いて13分です。</dd></div>
 <div><dt>駐車場</dt><dd>建物の下に、無料の駐車場があります（12台ほど）。ほかのご利用の方がいて、とめられないこともあります。そのときは、近くのコインパーキングをご利用ください。</dd></div>
